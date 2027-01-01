@@ -950,6 +950,8 @@ The user must be able to expand multiple sections simultaneously.
 
 ## 13.6 Route indicators
 
+For both areas, underline the mission board heading and list the Heroic Missions and Daily Area weeklies above both routes. On Day 1, check the mission log and accept any missing weeklies, especially when travelling directly without using Activities.
+
 | Indicator | Description |
 |---|---|
 | 🟢 | Two-day strategy emphasizing easier combat |
@@ -1115,7 +1117,7 @@ Repeated heroic credit must be verified in the current game version.
 
 | Order | Location | Action |
 |---:|---|---|
-| 1 | Mandalore's Encampment | Collect both weeklies and required missions |
+| 1 | Ruhnuk Mission Board near Deserted Tunnels | Collect missing weeklies and required missions |
 | 2 | QT to Outpost Delta | Begin The Strongest Links |
 | 3 | Overgrown Mining Site | Complete antenna scanning |
 | 4 | Quarry Overlook → Maintenance Tunnel | Collect first Weak Links datapad |

@@ -310,6 +310,17 @@
             color: #f0f5fc
         }
 
+        .board {
+            color: var(--gold);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .weeklies {
+            margin: 6px 0 0;
+            padding-left: 20px;
+        }
+
         .note {
             padding: 12px 15px;
             border-left: 3px solid var(--blue);
@@ -571,7 +582,9 @@
             <div class="eyebrow">REPUBLIC + IMPERIAL</div>
             <h2>⭐ High-Reward Weekly Routes</h2>
             <p>These areas have overlapping Heroic and Daily Area weeklies.
-                Accept both before starting. Each qualifying heroic contributes
+                If you travel directly instead of using the Activities window,
+                check your mission log on arrival. Accept both weeklies before
+                starting. Each qualifying heroic contributes
                 toward both objectives. If a mission has no shuttle button, open the map
                 and use the listed Quick Travel (QT) point or taxi.</p>
 
@@ -591,13 +604,19 @@
                     <div class="stat"><b>3 + 3</b><span>Heroics + other dailies</span></div>
                 </div>
 
-                <p><b>Ruhnuk Mission Board</b> · QT to Deserted Tunnels and walk west
-                    to the blue terminal near the landing point. Accept both weeklies
-                    and Patrol if available.</p>
+                <h3 class="board">Ruhnuk Mission Board</h3>
+                <p>QT to Deserted Tunnels and walk west to the blue terminal near the landing point.</p>
                 <div class="note">
-                    <strong>Pick up at the board · Day 1</strong><br>
+                    <strong>Day 1 · Check your mission log.</strong> Pick up any missing weeklies before starting your route.
+                    <ul class="weeklies">
+                        <li>[WEEKLY] Heroic Missions: Ruhnuk</li>
+                        <li>[WEEKLY] Daily Area: Ruhnuk</li>
+                    </ul>
+                </div>
+                <div class="note">
+                    <strong>Day 1 · Route missions</strong><br>
                     [HEROIC 2+] The Strongest Links · Weak Links<br>
-                    [DAILY] Ani Ara’novor · One Mando’s Trash…<br>
+                    [DAILY] Ani Ara’novor · One Mando’s Trash… · Patrol (if available)<br>
                     <strong>One-day route only</strong> · Add [HEROIC 4] Natural Resources
                     and [DAILY] Ruhnuk Rarebit.
                 </div>
@@ -638,7 +657,7 @@
 
                         <h3>DAY 2 · After the daily reset</h3>
                         <ol>
-                            <li><b>Ruhnuk Mission Board</b> — Pick up The Strongest Links
+                            <li><b class="board">Ruhnuk Mission Board</b> — Pick up The Strongest Links
                                 and One Mando’s Trash… again.</li>
                             <li><b>The Strongest Links</b> — QT to Outpost Delta for the
                                 scans west of the outpost, then Quarry Overlook for the
@@ -731,9 +750,17 @@
                     <div class="stat"><b>3 + 7</b><span>Heroics + other dailies</span></div>
                 </div>
 
-                <p><b>QT to Ardak Point</b> · Take both weeklies and the route’s
-                    available missions at the terminal. Check these NPCs separately.</p>
+                <h3 class="board">Kessan’s Landing Mission Board</h3>
+                <p>QT to Ardak Point and use the mission terminal for your route.</p>
                 <div class="note">
+                    <strong>Day 1 · Check your mission log.</strong> Pick up any missing weeklies before starting your route.
+                    <ul class="weeklies">
+                        <li>[WEEKLY] Heroic Missions: Kessan’s Landing</li>
+                        <li>[WEEKLY] Daily Area: Kessan’s Landing</li>
+                    </ul>
+                </div>
+                <div class="note">
+                    <strong>Separate NPC pickups</strong><br>
                     <strong>Turn the Lights On</strong> · Talk to Ramalla Ash’yn beside
                     the Ardak Point taxi before going north to the power station.<br>
                     <strong>Grateful Grazers (Republic)</strong> · QT to Port Granost.
