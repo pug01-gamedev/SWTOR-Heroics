@@ -1004,6 +1004,20 @@ The world boss weekly is separate from the main scope of this guide.
 
 ## 14.4 Mission relationships
 
+### Mission pickups and travel
+
+Use the Ruhnuk Mission Board near the landing point (Deserted Tunnels, then west).
+Outpost Delta is a travel point for The Strongest Links. Ventilation Maintenance
+is the Maintenance Tunnel objective for Weak Links. Neither is a mission pickup.
+Use Quarry Overlook for the upper bridges and Western Quarry for the descent.
+Finish Ani Ara’novor at Dilapidated Waterworks after collecting the explosives.
+
+Map labels vary between [Swtorista’s guide](https://swtorista.com/articles/ruhnuk-daily-guide/)
+and [VULKK’s route](https://vulkk.com/2022/12/13/swtor-ruhnuk-daily-area-guide/). Check the exact travel labels in game.
+For Kessan’s Landing, distinguish the Ardak Point terminal from the
+[separate NPC pickups](https://swtorista.com/articles/swtor-kessans-landing-daily-area-and-ord-mantell-reputation-guide/)
+and [travel routes](https://vulkk.com/2023/12/06/swtor-kessans-landing-daily-area-and-achievements-guide/).
+
 ### The Strongest Links
 
 Begin near Outpost Delta and the Overgrown Mining Site.
@@ -1102,9 +1116,9 @@ Repeated heroic credit must be verified in the current game version.
 | Order | Location | Action |
 |---:|---|---|
 | 1 | Mandalore's Encampment | Collect both weeklies and required missions |
-| 2 | Outpost Delta | Begin The Strongest Links |
+| 2 | QT to Outpost Delta | Begin The Strongest Links |
 | 3 | Overgrown Mining Site | Complete antenna scanning |
-| 4 | Ventilation Maintenance | Collect first Weak Links datapad |
+| 4 | Quarry Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
 | 5 | Ruined Dig Site | Collect second Weak Links datapad |
 | 6 | Reconstructed Combat Arena | Finish The Strongest Links ⚔️ |
 | 7 | Machine Scrapyard | Begin or continue Ani Ara'novor and One Mando's Trash |
@@ -1129,7 +1143,7 @@ Repeated heroic credit must be verified in the current game version.
 | Order | Location | Action |
 |---:|---|---|
 | 1 | Mission board | Collect available repeatable missions |
-| 2 | Outpost Delta | Repeat The Strongest Links |
+| 2 | QT to Outpost Delta | Repeat The Strongest Links |
 | 3 | Reconstructed Combat Arena | Finish the heroic |
 | 4 | Machine Scrapyard | Repeat One Mando's Trash |
 | 5 | Mandalore's Encampment | Complete hand-ins and check weekly progress |
@@ -1178,9 +1192,9 @@ Complete all three heroic missions and three qualifying daily missions in one se
 | Order | Location | Missions and objectives |
 |---:|---|---|
 | 1 | Mandalore's Encampment | Accept all required missions and weeklies |
-| 2 | Outpost Delta | Begin The Strongest Links and wildlife objectives |
+| 2 | QT to Outpost Delta | Begin The Strongest Links and wildlife objectives |
 | 3 | Overgrown Mining Site | Scan antennas |
-| 4 | Ventilation Maintenance | Collect first Weak Links datapad |
+| 4 | Quarry Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
 | 5 | Ruined Dig Site | Collect second datapad |
 | 6 | Reconstructed Combat Arena | Finish The Strongest Links |
 | 7 | Machine Scrapyard | Work on Ani Ara'novor and One Mando's Trash |
