@@ -512,7 +512,6 @@
                 <button onclick="filterFaction('Republic',this)">Republic</button>
                 <button onclick="filterFaction('Imperial',this)">Imperial</button>
                 <a class="jump" href="#shared">⭐ Weekly Routes</a>
-                <button onclick="saveGuide()">Save HTML</button>
             </nav>
         </header>
 
@@ -1068,27 +1067,6 @@
             document.querySelectorAll("nav button").forEach(b => {
                 b.classList.toggle("active", b === button);
             });
-        }
-
-        function saveGuide() {
-            const copy = document.documentElement.cloneNode(true);
-
-            copy.querySelectorAll("#missions tbody").forEach(b => b.remove());
-            copy.querySelectorAll("nav button").forEach((b, i) => {
-                b.classList.toggle("active", i === 0);
-            });
-
-            const source = "<!DOCTYPE html>\n" + copy.outerHTML;
-            const blob = new Blob([source], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.download = "SWTOR-Heroics-V3.html";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 2000);
         }
 
         renderGuide();

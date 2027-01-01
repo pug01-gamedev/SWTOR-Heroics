@@ -80,7 +80,7 @@ SWTOR-Heroics/
 ├── AGENTS.md
 ├── README.md
 ├── CHANGELOG.md
-├── SWTOR-Heroics.html
+├── index.html
 ├── docs/
 │   ├── requirements.md
 │   ├── research-sources.md
@@ -99,7 +99,7 @@ The initial requirements document can remain at the repository root until the do
 The primary working application should be:
 
 ```text
-SWTOR-Heroics.html
+index.html
 ```
 
 Create versioned release files when significant changes are completed.
@@ -245,15 +245,10 @@ Provide controls for:
 - Republic
 - Imperial
 - ⭐ Weekly Routes
-- Save HTML
 
 The active faction button should be highlighted in gold.
 
 The Weekly Routes button should scroll to the shared weekly section.
-
-The Save HTML button should download a complete standalone copy of the application.
-
-The downloaded copy must remain functional when opened offline.
 
 ## 4.3 Faction filtering
 
@@ -1695,34 +1690,15 @@ renderAdditionalMissions();
 renderSharedAreas();
 renderWeeklyRoute();
 filterFaction();
-saveGuide();
 ```
 
 Keep presentation logic separate from mission data.
 
 Do not hard-code mission totals where they can be calculated reliably from the data.
 
-## 22.5 Save HTML functionality
+## 22.5 GitHub Pages
 
-Provide a button that downloads a standalone HTML copy.
-
-Recommended behavior:
-
-1. Clone or serialize the complete HTML document.
-2. Ensure all necessary embedded data remains present.
-3. Restore a clean default presentation.
-4. Avoid duplicating dynamically rendered content on reload.
-5. Create an HTML Blob.
-6. Download the file with an appropriate versioned filename.
-7. Release the temporary object URL.
-
-Example filename:
-
-```text
-SWTOR-Heroics-V3.html
-```
-
-The downloaded file must work when opened directly from the local filesystem.
+GitHub Pages serves `index.html` from the root of `main`. Keep the guide self-contained for offline use without a download button.
 
 ## 22.6 Offline operation
 
@@ -2459,9 +2435,6 @@ Verify:
 - [ ] All data is available without internet access.
 - [ ] Faction filtering works offline.
 - [ ] Collapsible sections work offline.
-- [ ] Save HTML produces a valid standalone copy.
-- [ ] The saved copy can be reopened.
-- [ ] Repeated saving does not duplicate the table.
 - [ ] No external libraries are requested at runtime.
 
 ## 29.6 Printing
@@ -2508,7 +2481,7 @@ When beginning this project in a new Codex workspace, use the following instruct
 >
 > Inspect the existing project folder and GitHub repository.
 >
-> Create a standalone HTML application named SWTOR-Heroics.html
+> Create a standalone HTML application named index.html
 > using the requirements, mission data, geographical routes,
 > design specifications and research sources provided here.
 >
