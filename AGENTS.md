@@ -3,6 +3,19 @@
 Keep this project synchronized with https://github.com/pug01-gamedev/SWTOR-Heroics.git
 on every maintenance task. The integration branch is `main`.
 
+## Guide and sources
+
+- Edit `SWTOR-Heroics.html` at the repository root. Keep it usable offline as
+  a single file with inline styles and scripts. External references are optional.
+- Read [the resource history](docs/Resources%20History%20for%20SWTOR%20Heroics%20Guide.md)
+  before changing the guide. It records the requirements, mission data and sources.
+  Review sections 25–27 for evidence and outstanding questions. Preserve verified
+  classifications and weekly counts unless better evidence supports a correction.
+  Document changes and their sources together, and label unverified claims.
+- For guide changes, test offline at desktop and mobile widths. Check mission
+  totals, weekly calculations, all faction filters, both shared areas, route
+  toggles and the saved HTML. Use sections 29–30 for the full acceptance checks.
+
 ## Before editing
 
 1. Check `git status --short --branch` and verify both `git remote get-url origin`

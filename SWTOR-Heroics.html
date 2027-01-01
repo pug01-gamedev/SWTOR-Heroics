@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SWTOR Heroics V3</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #09121e;
+            --panel: #111e30;
+            --line: #2b3d54;
+            --gold: #f5ce81;
+            --green: #83e5b5;
+            --blue: #8ed5ff;
+            --red: #ffaaaa;
+            --muted: #a8bad0;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: #e6edf7;
+            font: 15px/1.5 system-ui, sans-serif;
+        }
+
+        main {
+            max-width: 1500px;
+            margin: auto;
+            padding: 28px 3%
+        }
+
+        header,
+        nav,
+        .flex {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header {
+            justify-content: space-between;
+            margin-bottom: 22px
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0 0 12px
+        }
+
+        h1 {
+            font-size: 32px;
+            letter-spacing: -1px
+        }
+
+        h2 {
+            font-size: 23px;
+            color: var(--gold)
+        }
+
+        h3 {
+            font-size: 18px
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        button,
+        .jump {
+            font: inherit;
+            border: 1px solid #3b5069;
+            background: #17263b;
+            color: #edf4ff;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .jump:hover {
+            border-color: var(--gold)
+        }
+
+        button.active {
+            background: var(--gold);
+            color: #101c2c
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            width: 100%;
+            text-align: left;
+        }
+
+        th,
+        td {
+            vertical-align: top;
+            padding: 11px 13px;
+            border-bottom: 1px solid var(--line);
+            overflow-wrap: anywhere;
+        }
+
+        thead th {
+            background: #22344c;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        thead th:first-child {
+            width: 15%
+        }
+
+        thead th:nth-child(2) {
+            color: var(--green)
+        }
+
+        thead th:nth-child(3) {
+            color: #b8dcff
+        }
+
+        thead th:nth-child(4) {
+            color: #ffb598
+        }
+
+        thead th:nth-child(5) {
+            color: var(--gold)
+        }
+
+        small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        tbody {
+            background: var(--panel)
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #152337
+        }
+
+        td div+div {
+            margin-top: 6px
+        }
+
+        .extra {
+            background: #f5ce8107
+        }
+
+        .extra strong {
+            color: var(--gold);
+            font-size: 12px
+        }
+
+        .faction th {
+            font-size: 18px;
+            border-left: 4px solid;
+            padding: 10px 14px;
+        }
+
+        .Republic .faction th {
+            background: #173754;
+            color: var(--blue)
+        }
+
+        .Imperial .faction th {
+            background: #402535;
+            color: var(--red)
+        }
+
+        .faction small {
+            display: inline;
+            margin-left: 12px
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        .legend,
+        .guide,
+        .area {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .legend {
+            font-size: 14px
+        }
+
+        .legend .flex {
+            gap: 10px 25px;
+            margin-bottom: 12px
+        }
+
+        .guide {
+            border-left: 4px solid var(--gold)
+        }
+
+        .shared {
+            margin-top: 40px;
+            scroll-margin-top: 20px
+        }
+
+        .area {
+            padding: 22px
+        }
+
+        .area h2 {
+            font-size: 26px;
+            color: #fff
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 14px 0 20px;
+        }
+
+        .stat {
+            background: #0b1626;
+            border: 1px solid var(--line);
+            padding: 14px;
+            border-radius: 7px;
+        }
+
+        .stat b {
+            font-size: 24px;
+            color: var(--gold);
+            display: block
+        }
+
+        .stat span {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        details {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            margin: 12px 0;
+            background: #0e1a2b;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .easy summary {
+            color: var(--green)
+        }
+
+        .fast summary {
+            color: var(--gold)
+        }
+
+        .route {
+            padding: 0 17px 16px
+        }
+
+        .route h3 {
+            color: var(--blue);
+            font-size: 15px;
+            margin-top: 15px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 7px;
+        }
+
+        ol {
+            padding-left: 24px;
+            margin: 10px 0
+        }
+
+        li {
+            padding: 5px 0
+        }
+
+        li::marker {
+            color: var(--gold);
+            font-weight: bold
+        }
+
+        .route li b {
+            color: #f0f5fc
+        }
+
+        .note {
+            padding: 12px 15px;
+            border-left: 3px solid var(--blue);
+            background: #142a40;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .warning {
+            border-left: 3px solid #efa66d;
+            background: #30251f;
+            color: #f5d9bd;
+            padding: 12px 15px;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .total {
+            color: var(--green);
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .gold {
+            color: var(--gold)
+        }
+
+        .rep {
+            color: var(--blue)
+        }
+
+        .imp {
+            color: var(--red)
+        }
+
+        a {
+            color: var(--blue)
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 20px 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        footer a {
+            display: inline-block;
+            margin: 4px 14px 4px 0
+        }
+
+        @media(max-width:950px) {
+            main {
+                padding: 15px
+            }
+
+            h1 {
+                font-size: 27px
+            }
+
+            table,
+            tbody,
+            tr,
+            td,
+            th {
+                display: block
+            }
+
+            thead {
+                display: none
+            }
+
+            td {
+                display: grid;
+                grid-template-columns: 34% 1fr;
+                font-size: 14px;
+                column-gap: 8px;
+            }
+
+            td:before {
+                content: attr(data-label);
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--green);
+            }
+
+            td:nth-child(4):before {
+                color: #ffb598
+            }
+
+            td:nth-child(5):before {
+                color: var(--gold)
+            }
+
+            td>* {
+                grid-column: 2
+            }
+
+            th[scope=row] {
+                color: var(--gold);
+                font-size: 17px
+            }
+
+            .area,
+            .legend,
+            .guide {
+                padding: 14px
+            }
+
+            .stats {
+                gap: 6px
+            }
+
+            .stat {
+                padding: 10px
+            }
+
+            .stat b {
+                font-size: 21px
+            }
+
+            .stat span {
+                font-size: 11px
+            }
+
+            button,
+            .jump {
+                font-size: 13px;
+                padding: 7px 11px
+            }
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 10mm
+            }
+
+            * {
+                color: black !important;
+                background: white !important
+            }
+
+            body {
+                font-size: 9pt
+            }
+
+            main {
+                padding: 0
+            }
+
+            nav,
+            .jump {
+                display: none
+            }
+
+            thead th {
+                position: static
+            }
+
+            td,
+            th {
+                padding: 5px
+            }
+
+            tr,
+            .stat {
+                break-inside: avoid
+            }
+
+            details>.route {
+                display: block !important
+            }
+
+            .area {
+                break-before: page
+            }
+
+            small {
+                font-size: 8pt
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <div>
+                <div class="eyebrow">SWTOR / SOLO GUIDE / V3</div>
+                <h1>Quick Heroics</h1>
+            </div>
+            <nav>
+                <button class="active" onclick="filterFaction('All',this)">All</button>
+                <button onclick="filterFaction('Republic',this)">Republic</button>
+                <button onclick="filterFaction('Imperial',this)">Imperial</button>
+                <a class="jump" href="#shared">⭐ Weekly Routes</a>
+                <button onclick="saveGuide()">Save HTML</button>
+            </nav>
+        </header>
+
+        <table id="missions">
+            <thead>
+                <tr>
+                    <th>Planet<small>Weekly target</small></th>
+                    <th>Very short<small>Up to 2 minutes</small></th>
+                    <th>Short · Lower risk<small>2–5 minutes</small></th>
+                    <th>Short · Difficult<small>Combat or stealth concerns</small></th>
+                    <th>Next quickest<small>Additional missions to finish today</small></th>
+                </tr>
+            </thead>
+        </table>
+
+        <section class="legend">
+            <h3>Legend</h3>
+            <div class="flex">
+                <div>💀 Ambush</div>
+                <div>⚔️ Multiple enemies or waves</div>
+                <div>👑 Boss encounter</div>
+                <div>🥷 Stealth recommended</div>
+                <div>🔴 H4 · Four-player heroic</div>
+            </div>
+            <p><strong class="gold">Alderaan (4)</strong> means four heroic
+                completions are required for one weekly.</p>
+            <p><strong>(—)</strong> No standard heroic weekly listed.
+                <strong>(6*)</strong> Makeb requires six qualifying daily missions.
+                <strong>†</strong> Estimated Republic requirement, verify in your mission log.
+            </p>
+            <p>The final column lists additional missions needed if you complete
+                everything in the preceding columns on the same day.</p>
+            <p class="muted">Times are estimates. Companion influence, equipment,
+                stealth, player experience and respawn delays can affect completion time.
+                Unmarked missions can still involve combat.</p>
+        </section>
+
+        <section class="guide">
+            <h2>How to finish more weeklies</h2>
+            <ol>
+                <li><b>Accept the weekly first.</b> Select the quickest missions
+                    you can comfortably complete.</li>
+                <li><b>Split the requirement across days.</b> On Republic Alderaan,
+                    complete Special Delivery and Survivors. Repeat them after the daily
+                    reset to reach four completions.</li>
+                <li><b>Pick up the weekly again.</b> Repeat the same route on days
+                    three and four. For a seven-mission weekly, use a 4 + 3 split instead.</li>
+                <li><b>Use the final column</b> when you want to finish the weekly
+                    in a single day.</li>
+            </ol>
+            <p>Where the weekly allows two completions per character, aim to
+                finish both before the weekly reset. Check the mission terminal for
+                current availability.</p>
+        </section>
+
+        <section class="shared" id="shared">
+            <div class="eyebrow">REPUBLIC + IMPERIAL</div>
+            <h2>⭐ High-Reward Weekly Routes</h2>
+            <p>These areas have overlapping Heroic and Daily Area weeklies.
+                Accept both before starting. Each qualifying heroic contributes
+                toward both objectives.</p>
+
+            <div class="note">
+                <strong>Choose your strategy</strong><br>
+                🟢 Two days — prioritize easier encounters and reduce difficult combat.<br>
+                🟡 One day — complete both weeklies in one continuous route.
+            </div>
+
+            <article class="area" id="ruhnuk">
+                <div class="eyebrow">SHARED DAILY AREA</div>
+                <h2>Ruhnuk</h2>
+
+                <div class="stats">
+                    <div class="stat"><b>3</b><span>Heroic requirement</span></div>
+                    <div class="stat"><b>6</b><span>Daily requirement</span></div>
+                    <div class="stat"><b>3 + 3</b><span>Heroics + other dailies</span></div>
+                </div>
+
+                <p>Pick up the Heroic Missions and Daily Area weeklies at the
+                    Ruhnuk mission board. Collect Patrol as well when available.</p>
+
+                <details class="easy" open>
+                    <summary>🟢 Two-day strategy · Easier solo route</summary>
+                    <div class="route">
+                        <h3>DAY 1 · Excavation route</h3>
+                        <ol>
+                            <li><b>Outpost Delta</b> — Begin The Strongest Links ⚔️.
+                                Scan the antennas at the Overgrown Mining Site.</li>
+                            <li><b>Ventilation Maintenance</b> — Collect the first
+                                Weak Links datapad.</li>
+                            <li><b>Ruined Dig Site</b> — Collect the second
+                                Weak Links datapad.</li>
+                            <li><b>Reconstructed Combat Arena</b> — Finish
+                                The Strongest Links. Defeat the supporting enemies first.</li>
+                            <li><b>Machine Scrapyard</b> — Complete Ani Ara’novor and
+                                One Mando’s Trash together while descending through the excavation.</li>
+                            <li><b>Freight Center</b> — Collect the final datapad,
+                                obtain the officer access cards and finish Weak Links ⚔️.</li>
+                            <li><b>Mandalore’s Encampment</b> — Return outstanding missions.</li>
+                        </ol>
+                        <p class="total">Day 1 target · 2/3 heroics · 4/6 daily missions</p>
+
+                        <h3>DAY 2 · After the daily reset</h3>
+                        <ol>
+                            <li><b>Outpost Delta</b> — Repeat The Strongest Links.</li>
+                            <li><b>Machine Scrapyard</b> — Repeat One Mando’s Trash,
+                                collecting the required equipment.</li>
+                            <li>Return to the mission board and check both weeklies.</li>
+                        </ol>
+                        <p class="total">Target · 3/3 heroics · 6/6 daily missions</p>
+                        <div class="warning">
+                            <b>Repeat-credit check.</b> This route assumes the repeated
+                            Heroic 2+ receives weekly credit. Verify progress after the repeat.
+                            If it does not count, complete Natural Resources with assistance.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="fast">
+                    <summary>🟡 One-day strategy · Complete both weeklies</summary>
+                    <div class="route">
+                        <h3>ACCEPT ALL SIX MISSIONS BEFORE DEPARTING</h3>
+                        <ol>
+                            <li><b>Outpost Delta</b> — Begin The Strongest Links.
+                                Kill wildlife along the way for Natural Resources and Ruhnuk Rarebit.</li>
+                            <li><b>Ventilation Maintenance</b> — Collect the first
+                                Weak Links datapad.</li>
+                            <li><b>Ruined Dig Site</b> — Collect the second datapad.</li>
+                            <li><b>Reconstructed Combat Arena</b> — Finish
+                                The Strongest Links ⚔️.</li>
+                            <li><b>Machine Scrapyard</b> — Work on Ani Ara’novor and
+                                One Mando’s Trash simultaneously. Collect the explosives.</li>
+                            <li><b>Freight Center</b> — Finish Weak Links ⚔️,
+                                including the final transmission.</li>
+                            <li><b>Dilapidated Waterworks and Verdant Ravine</b> —
+                                Finish collecting the wildlife items for Ruhnuk Rarebit and
+                                complete the wildlife objective for Natural Resources.</li>
+                            <li><b>Water Treatment Plant</b> — Complete
+                                Natural Resources 🔴 H4 👑. Defeat the lizards before concentrating
+                                on the Lizard Tamer.</li>
+                            <li><b>Mandalore’s Encampment</b> — Deliver the remaining
+                                mission items and collect weekly rewards.</li>
+                        </ol>
+                        <p class="total">Target · 3/3 heroics · 6/6 daily missions</p>
+                        <div class="note">
+                            <b>Travel shortcut.</b> Unlocking the Repulsor Unit through the
+                            Relic Hunt missions makes the jump pads available and reduces
+                            backtracking around the Excavation Site and Waterworks.
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Additional Ruhnuk dailies and substitutions</summary>
+                    <div class="route">
+                        <ul>
+                            <li>Proving Our Strength ⚔️ — Complete banner fights while travelling.</li>
+                            <li>Snapping the Chain</li>
+                            <li>Unconventional Methods</li>
+                            <li>What’s in the Works?</li>
+                        </ul>
+                        <p>Proving Our Strength is a useful alternative when you already
+                            intend to visit multiple regions of the map.</p>
+                    </div>
+                </details>
+
+                <div class="warning">
+                    <b>Combat warning.</b> Natural Resources makes otherwise neutral
+                    wildlife hostile while the mission is active. Leave it out of your
+                    two-day route unless you intend to complete it.
+                </div>
+            </article>
+
+            <article class="area" id="kessan">
+                <div class="eyebrow">SHARED DAILY AREA · ORD MANTELL</div>
+                <h2>Kessan’s Landing</h2>
+
+                <div class="stats">
+                    <div class="stat"><b>3</b><span>Heroic requirement</span></div>
+                    <div class="stat"><b>10</b><span>Daily requirement</span></div>
+                    <div class="stat"><b>3 + 7</b><span>Heroics + other dailies</span></div>
+                </div>
+
+                <p>Collect both weeklies at Ardak Point before leaving.
+                    Several missions overlap at the power station, farmland,
+                    Fort Ronnig and Savrip tunnels.</p>
+
+                <details class="easy" open>
+                    <summary>🟢 Two-day strategy · Avoid the difficult boss</summary>
+                    <div class="route">
+                        <h3>DAY 1 · Savrip tunnels and Fort Ronnig</h3>
+                        <ol>
+                            <li><b>Savrip tunnels</b> — Complete Volcanic Disruption
+                                and Into the Fire ⚔️ together. Activate the monitoring equipment
+                                while defeating the required Savrips.</li>
+                            <li><b>Fort Ronnig trenches</b> — Combine Everything Must Go
+                                and Short Circuiting. Remember the Extreme Environment Droid
+                                outside the main trench area.</li>
+                            <li><b>Fort Ronnig interior</b> — Complete
+                                Separating the Separatists ⚔️. Collect fuel, destroy ordnance
+                                and loot the required intelligence.</li>
+                            <li><b>Ardak Point</b> — Deliver outstanding objectives.</li>
+                        </ol>
+                        <p class="total">Day 1 target · 2/3 heroics · 5/10 daily missions</p>
+
+                        <h3>DAY 2 · After the daily reset</h3>
+                        <ol>
+                            <li><b>Savrip tunnels</b> — Repeat Volcanic Disruption.
+                                Stealth can reduce unnecessary encounters.</li>
+                            <li><b>Ardak Point</b> — Collect Turn the Lights On from
+                                Ramalla Ash’yn beside the taxi.</li>
+                            <li><b>Power station</b> — Complete Turn the Lights On
+                                and begin Chain of Command.</li>
+                            <li><b>Port Granost and farmland</b> — Work on
+                                Island Assessment while progressing Chain of Command.</li>
+                            <li><b>Fort Ronnig</b> — Finish Island Assessment and
+                                Chain of Command. Repeat Everything Must Go while in the trenches.</li>
+                            <li><b>Ardak Point</b> — Complete remaining hand-ins.</li>
+                        </ol>
+                        <p class="total">Target · 3/3 heroics · 10/10 daily missions</p>
+
+                        <div class="warning">
+                            <b>Repeat-credit check.</b> Verify that Volcanic Disruption
+                            advances the heroic weekly again. If it does not,
+                            complete The Droidbuster with a group.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="fast">
+                    <summary>🟡 One-day strategy · Complete both weeklies</summary>
+                    <div class="route">
+                        <h3>POWER STATION → FARMLAND → FORT → TUNNELS</h3>
+                        <ol>
+                            <li><b>Ardak Point</b> — Collect both weeklies and available
+                                dailies. Pick up Turn the Lights On beside the taxi.</li>
+                            <li><b>Power station</b> — Complete Turn the Lights On
+                                and the opening objectives of Chain of Command.
+                                Exit toward the eastern side.</li>
+                            <li><b>Port Granost</b> — Begin Island Assessment
+                                and progress Chain of Command.
+                                <span class="rep">Republic players collect Grateful Grazers
+                                    from Daltist Se’gen beside quick travel.</span>
+                            </li>
+                            <li><b>Farmland</b> — Complete the next Island Assessment
+                                and Chain of Command objectives.
+                                <span class="rep">Republic players complete Grateful Grazers here.</span>
+                            </li>
+                            <li><b>Fort Ronnig trenches</b> — Combine Everything Must Go,
+                                Short Circuiting and the final Island Assessment objectives.
+                                <span class="imp">Imperial players begin Panther Training here.</span>
+                            </li>
+                            <li><b>Fort Ronnig interior</b> — Finish Chain of Command
+                                and Separating the Separatists ⚔️.
+                                <span class="imp">Imperial players finish Panther Training.</span>
+                            </li>
+                            <li><b>Savrip tunnels</b> — Complete Volcanic Disruption
+                                and Into the Fire ⚔️ simultaneously.</li>
+                            <li><b>Upper heroic instance</b> — Complete
+                                The Droidbuster 🔴 H4 👑.</li>
+                            <li><b>Ardak Point</b> — Finish remaining hand-ins
+                                and collect both weekly rewards.</li>
+                        </ol>
+                        <p class="total">Target · 3/3 heroics · 10/10 daily missions</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Faction differences and alternative missions</summary>
+                    <div class="route">
+                        <h3 class="rep">🔵 Republic</h3>
+                        <p><b>Grateful Grazers</b> — Pick up from Daltist Se’gen
+                            near Port Granost quick travel. Combine with the farmland objectives.</p>
+                        <h3 class="imp">🔴 Imperial</h3>
+                        <p><b>Panther Training</b> — Combine with the Fort Ronnig
+                            trenches and interior objectives.</p>
+                        <h3>Alternative daily</h3>
+                        <p><b>Unstable Readings</b> — Collect readings while moving
+                            between areas. Use this to replace another daily when appropriate.</p>
+                    </div>
+                </details>
+
+                <div class="warning">
+                    <b>The Droidbuster.</b> Grouping is recommended.
+                    Move away from missile circles, keep your companion out of
+                    electrical fields and activate a pillar during the enrage
+                    attack at approximately 30% health.
+                </div>
+            </article>
+
+            <section class="guide">
+                <h2>Resource farming strategy</h2>
+                <ol>
+                    <li>Accept both weekly missions before completing any heroics.</li>
+                    <li>Collect overlapping objectives before leaving the mission hub.</li>
+                    <li>Complete missions geographically instead of following
+                        the mission log from top to bottom.</li>
+                    <li>Use the two-day route when playing solo and the one-day
+                        route when a suitable group is available.</li>
+                    <li>Check weekly progress before leaving each area.</li>
+                    <li>When another weekly completion is available, collect the
+                        new weekly before continuing.</li>
+                </ol>
+                <p class="muted">The shared routes are suggested combinations based
+                    on mission locations. Repeated heroic credit remains unverified.
+                    Reward quantities and repeat limits may change with game updates.</p>
+            </section>
+        </section>
+
+        <footer>
+            <strong>Sources and walkthroughs</strong><br>
+            <a href="https://www.reddit.com/r/swtor/comments/43vv79/kotfe_40_heroics_list_reformatted/">Original heroic
+                timings</a>
+            <a href="https://www.reddit.com/r/swtor/comments/1ivke4n/">Stealth timings</a>
+            <a href="https://www.reddit.com/r/swtor/comments/11yrbf0/">Republic timings</a>
+            <a href="https://swtorista.com/articles/ruhnuk-daily-guide/">Ruhnuk guide</a>
+            <a href="https://vulkk.com/2022/12/13/swtor-ruhnuk-daily-area-guide/">Ruhnuk routes</a>
+            <a href="https://swtorista.com/articles/swtor-kessans-landing-daily-area-and-ord-mantell-reputation-guide/">Kessan’s
+                Landing guide</a>
+            <a href="https://swtorista.com/articles/swtor-makeb-reputation-and-daily-area-guide/">Makeb guide</a>
+            <a href="https://www.swtor.com/patchnotes/game-update-7-0-1/">Weekly limits</a>
+        </footer>
+    </main>
+
+    <script>
+        const missions = {
+            Republic: [
+                ["Alderaan (4)",
+                    "Special Delivery",
+                    "Survivors",
+                    "Proof of Treason ⚔️",
+                    "Turning the Tide ⚔️~7–10 min · Pair with Survivors"],
+
+                ["Balmorra (7)",
+                    "Industrial Sabotage|Justice for the Lost|Local Predators",
+                    "The Mandalorian Terror|Shifting Priorities",
+                    "Hit 'Em Where They Live ⚔️|Colicoid Massacre ⚔️",
+                    ""],
+
+                ["Belsavis (5†)",
+                    "Jungle Flight ⚔️|Open Communications 💀⚔️",
+                    "The Engineer's Tale",
+                    "A Lesson is Learned ⚔️",
+                    "The Stasis Generator~5–7 min"],
+
+                ["Corellia (3)",
+                    "",
+                    "Starfighters of Corellia|Biological Warfare",
+                    "",
+                    "Concierge~7 min · 3 with stealth"],
+
+                ["Coruscant (4)",
+                    "Enemies of the Republic|Republic's Most Wanted",
+                    "Trouble in Deed",
+                    "",
+                    "The Face Merchants~5–7 min · Key drop delays"],
+
+                ["Hoth (7†)",
+                    "",
+                    "Prisoner Extraction|Frostclaw|Invisible Foes|Signal Jam|Tech Diagrams|Humanitarian Aid",
+                    "",
+                    "Gamorrean Menace~5–7 min · 3 with stealth"],
+
+                ["Ilum (—)", "", "Darkness on Ilum", "", ""],
+
+                ["Makeb (6*)", "", "", "The Viper's Nest ⚔️",
+                    "Signal Intelligence|Operation: Overwatch|Reverse Engineering|Hostage Rescue|Stone and Steel|Too Close to Home"],
+
+                ["Nar Shaddaa (5)",
+                    "", "Lab Animals", "",
+                    "Hired Guns~3 min with stealth · Random drops|Mandalorian Rage~5–7 min|Blood Money~5–7 min|Nar Shaddaa Blood Sport~5–7 min · Stealth helps"],
+
+                ["Ord Mantell (—)",
+                    "Cutting Off the Head|Destroy the Beacons|Buying Loyalty",
+                    "", "", ""],
+
+                ["Taris (5)",
+                    "Rakghoul Release",
+                    "Total Elimination|Knight Fall|Mutations|Fallen Stars",
+                    "", ""],
+
+                ["Tatooine (5)",
+                    "Pirate Bullies",
+                    "Breaking the Code|The Long Goodbye",
+                    "",
+                    "Reap the Whirlwind~5–7 min|Down the Hole~5–7 min · Boss respawn"],
+
+                ["Tython (—)", "", "The Chamber of Speech", "", ""]
+            ],
+
+            Imperial: [
+                ["Alderaan (5)",
+                    "Spring Thaw",
+                    "Reinforcements",
+                    "Shock Doctrine ⚔️",
+                    "Sabotage~4 min with stealth|The Lanar Question~7 min"],
+
+                ["Balmorra (6)",
+                    "Toxic Bombs|A Question of Motivation",
+                    "The Republic's Last Gasp|Settling Debts|Comrades in Arms",
+                    "",
+                    "Firestar~3 min with stealth · Allow 5–7"],
+
+                ["Belsavis (5)",
+                    "A Rock and a Hard Place",
+                    "Lights Out|Breakthrough",
+                    "Old Enemies 👑|Freeing the Fallen 👑",
+                    ""],
+
+                ["Corellia (3)",
+                    "",
+                    "Explosive Assault|Prison Busting",
+                    "CorSec Crackdown 💀",
+                    ""],
+
+                ["Dromund Kaas (5)",
+                    "Saving Face|Possessed Hunter|Personal Challenge",
+                    "Shadow Spawn",
+                    "",
+                    "Friends of Old~7 min · Slower when crowded"],
+
+                ["Hoth (7)",
+                    "Pirated Lockbox|Deconstruction Efforts|Taking the Heat",
+                    "The Big Find|Joint Training",
+                    "The Brig Stompers ⚔️|Static 🥷",
+                    ""],
+
+                ["Hutta (—)",
+                    "The Man with the Steel Voice",
+                    "Factory Recall|Hostage Situation",
+                    "", ""],
+
+                ["Ilum (—)", "Poisonous Strategy", "", "", ""],
+
+                ["Korriban (—)",
+                    "The Hate Machine|Armed and Dangerous",
+                    "", "", ""],
+
+                ["Makeb (6*)",
+                    "",
+                    "Weapons Test|Sharing the Blame",
+                    "",
+                    "A Trace of Guilt|Clean Bill of Health|Covering Your Tracks|Eviction Notice|Inciting Incident|Twisting the Truth"],
+
+                ["Nar Shaddaa (5)",
+                    "",
+                    "Hunger of the Vrblthers|A Pound of Flesh|Terminal Injuries",
+                    "Crushing the Jedi Freedom Fighters ⚔️",
+                    "Glitch~4 min with stealth · Allow 5–7"],
+
+                ["Taris (5)",
+                    "",
+                    "The Fathers of Taris|Last of the Tarisian Pirates|Spilling Chemicals",
+                    "",
+                    "Blackout~2 min with stealth · Allow 5–7|Highway to Destruction~6 min"],
+
+                ["Tatooine (6)",
+                    "Prison Labor|Jawa Trade",
+                    "Call Down the Thunder|Supply Lines|Black Box|War on Spice",
+                    "", ""]
+            ]
+        };
+
+        const labels = [
+            "Very short",
+            "Short · Lower risk",
+            "Short · Difficult",
+            "Next quickest"
+        ];
+
+        function renderGuide() {
+            const table = document.getElementById("missions");
+            table.querySelectorAll("tbody").forEach(t => t.remove());
+
+            for (const [faction, rows] of Object.entries(missions)) {
+                const body = document.createElement("tbody");
+                body.className = faction;
+
+                const head = body.insertRow();
+                head.className = "faction";
+
+                const title = document.createElement("th");
+                title.colSpan = 5;
+                title.textContent = faction;
+
+                const count = document.createElement("small");
+                count.textContent = faction === "Republic"
+                    ? "40 quick + 11 extra heroics"
+                    : "48 quick + 7 extra heroics";
+
+                title.appendChild(count);
+                head.appendChild(title);
+
+                rows.forEach(([planet, ...columns]) => {
+                    const row = body.insertRow();
+                    const name = document.createElement("th");
+                    name.scope = "row";
+                    name.textContent = planet;
+                    row.appendChild(name);
+
+                    columns.forEach((value, index) => {
+                        const cell = row.insertCell();
+                        cell.dataset.label = labels[index];
+
+                        const entries = value ? value.split("|") : [];
+
+                        if (index === 3) {
+                            cell.className = "extra";
+
+                            if (entries.length) {
+                                const heading = document.createElement("strong");
+                                heading.textContent = planet.includes("Makeb")
+                                    ? "6 dailies · Separate weekly"
+                                    : "+" + entries.length + " to finish";
+                                cell.appendChild(heading);
+                            }
+                        }
+
+                        if (!entries.length) {
+                            const empty = document.createElement("small");
+                            empty.textContent =
+                                index === 3 && !planet.includes("—")
+                                    ? "Already covered" : "—";
+                            cell.appendChild(empty);
+                        }
+
+                        entries.forEach(entry => {
+                            const [mission, tip] = entry.split("~");
+                            const item = document.createElement("div");
+                            item.textContent = mission;
+
+                            if (tip) {
+                                const note = document.createElement("small");
+                                note.textContent = tip;
+                                item.appendChild(note);
+                            }
+
+                            cell.appendChild(item);
+                        });
+                    });
+                });
+
+                table.appendChild(body);
+            }
+        }
+
+        function filterFaction(faction, button) {
+            document.querySelectorAll("#missions tbody").forEach(body => {
+                body.hidden = faction !== "All" &&
+                    !body.classList.contains(faction);
+            });
+
+            document.querySelectorAll("nav button").forEach(b => {
+                b.classList.toggle("active", b === button);
+            });
+        }
+
+        function saveGuide() {
+            const copy = document.documentElement.cloneNode(true);
+
+            copy.querySelectorAll("#missions tbody").forEach(b => b.remove());
+            copy.querySelectorAll("nav button").forEach((b, i) => {
+                b.classList.toggle("active", i === 0);
+            });
+
+            const source = "<!DOCTYPE html>\n" + copy.outerHTML;
+            const blob = new Blob([source], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "SWTOR-Heroics-V3.html";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        renderGuide();
+    </script>
+</body>
+
+</html>
