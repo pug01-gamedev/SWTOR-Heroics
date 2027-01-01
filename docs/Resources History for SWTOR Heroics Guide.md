@@ -236,7 +236,7 @@ The header should contain:
 ```text
 SWTOR / SOLO GUIDE / V3
 
-Quick Heroics
+SWTOR 8.0 - Solo Guide for Heroics
 ```
 
 Provide controls for:
