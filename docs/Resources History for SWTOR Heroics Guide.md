@@ -1011,7 +1011,7 @@ The world boss weekly is separate from the main scope of this guide.
 Use the Ruhnuk Mission Board near the landing point (Deserted Tunnels, then west).
 Outpost Delta is a travel point for The Strongest Links. Ventilation Maintenance
 is the Maintenance Tunnel objective for Weak Links. Neither is a mission pickup.
-Use Quarry Overlook for the upper bridges and Western Quarry for the descent.
+Use Excavation Overlook for the upper bridges (player correction, also listed by VULKK below) and Western Quarry for the descent.
 Finish Ani Ara’novor at Dilapidated Waterworks after collecting the explosives.
 
 Map labels vary between [Swtorista’s guide](https://swtorista.com/articles/ruhnuk-daily-guide/)
@@ -1120,7 +1120,7 @@ Repeated heroic credit must be verified in the current game version.
 | 1 | Ruhnuk Mission Board near Deserted Tunnels | Collect missing weeklies and required missions |
 | 2 | QT to Outpost Delta | Begin The Strongest Links |
 | 3 | Overgrown Mining Site | Complete antenna scanning |
-| 4 | Quarry Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
+| 4 | Excavation Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
 | 5 | Ruined Dig Site | Collect second Weak Links datapad |
 | 6 | Reconstructed Combat Arena | Finish The Strongest Links ⚔️ |
 | 7 | Machine Scrapyard | Begin or continue Ani Ara'novor and One Mando's Trash |
@@ -1196,7 +1196,7 @@ Complete all three heroic missions and three qualifying daily missions in one se
 | 1 | Mandalore's Encampment | Accept all required missions and weeklies |
 | 2 | QT to Outpost Delta | Begin The Strongest Links and wildlife objectives |
 | 3 | Overgrown Mining Site | Scan antennas |
-| 4 | Quarry Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
+| 4 | Excavation Overlook → Maintenance Tunnel | Collect first Weak Links datapad |
 | 5 | Ruined Dig Site | Collect second datapad |
 | 6 | Reconstructed Combat Arena | Finish The Strongest Links |
 | 7 | Machine Scrapyard | Work on Ani Ara'novor and One Mando's Trash |
